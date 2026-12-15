@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100f);--ink:light-dark(#1f1515,#f6ecea);--mut:light-dark(#6e5d5b,#b8a6a3);--pri:light-dark(#c8102e,#e0344a);--pri2:light-dark(#9c0c24,#a3182b);--acc:#ffc233;--acc2:#d39a00;--accInk:#4a3000;--line:light-dark(#eddcd8,#3d2e2b);--card:light-dark(#ffffff,#211816);--soft:light-dark(#fbf1ef,#2b1f1d);--ok:light-dark(#0e7a62,#3cc39f);--okbg:light-dark(#e2f5ee,#11322a);--bad:light-dark(#c2410c,#ff8a5c);--badbg:light-dark(#fdeee5,#3a1f14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -23,27 +23,27 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke
 .zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 ruby{ruby-position:over}rt{font:500 .42em/1.2 "Noto Sans KR",sans-serif;color:var(--mut);letter-spacing:0}
 /* home header */
-.band{background:var(--pri);color:#fff;padding:14px 0 26px;position:relative;overflow:hidden;border-radius:0 0 28px 28px;transition:background .25s}
+.band{background:var(--band,var(--pri));color:var(--bandInk,#fff);padding:14px 0 26px;position:relative;overflow:hidden;border-radius:0 0 28px 28px;transition:background .25s}
 .band .wrap{position:relative;z-index:1}
-.wm{position:absolute;right:-30px;top:40px;font:700 260px/1 "Noto Sans SC",sans-serif;color:#fff;opacity:.09;pointer-events:none;user-select:none}
-.band rt{color:rgba(255,255,255,.78)}
+.wm{position:absolute;right:-30px;top:40px;font:700 260px/1 "Noto Sans SC",sans-serif;color:currentColor;opacity:.09;pointer-events:none;user-select:none}
+.band rt{color:inherit;opacity:.78}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
-.logo i{font:700 24px/1 "Noto Sans SC",sans-serif;font-style:normal;background:#fff;color:var(--pri);border-radius:12px;width:40px;height:40px;display:grid;place-items:center}
+.logo i{font:700 24px/1 "Noto Sans SC",sans-serif;font-style:normal;background:var(--bandInk,#fff);color:var(--band,var(--pri));border-radius:12px;width:40px;height:40px;display:grid;place-items:center}
 .tr{display:flex;align-items:center;gap:4px}
 .stats{display:flex;gap:6px;font-weight:700;font-size:15px}
 .stats span{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.16);border-radius:99px;padding:5px 10px}
 .stats svg{color:var(--hl,var(--acc))}
-.tb{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.tb{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:inherit}
 .tb svg{width:24px;height:24px}
 .next{margin-top:20px}
-.lbl{margin:0;font-size:14px;color:rgba(255,255,255,.82)}
+.lbl{margin:0;font-size:14px;opacity:.85}
 .next h1{font-size:clamp(26px,6.5vw,36px);line-height:1.12;margin:6px 0 12px;font-weight:900}
 .pre{margin:0 0 18px;font-size:clamp(32px,9vw,46px);line-height:1.5;font-weight:700}
-.big{background:#fff;color:var(--pri);font-weight:900;font-size:18px;border-radius:18px;padding:15px 24px;width:100%;box-shadow:0 5px 0 var(--pri2);min-height:58px}
-.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pri2)}
+.big{background:var(--bigBg,#fff);color:var(--bigInk,var(--pri));font-weight:900;font-size:18px;border-radius:18px;padding:15px 24px;width:100%;box-shadow:0 5px 0 var(--bigSh,var(--pri2));min-height:58px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--bigSh,var(--pri2))}
 .goal{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px;font-weight:500}
-.bar{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.26);overflow:hidden}
+.bar{flex:1;height:12px;border-radius:9px;background:color-mix(in srgb,currentColor 24%,transparent);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--hl,var(--acc));border-radius:9px;transition:width .4s}
 main{padding-top:22px;padding-bottom:40px}
 .rev{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:22px;min-height:68px;box-shadow:0 4px 0 var(--line)}
@@ -53,14 +53,14 @@ main{padding-top:22px;padding-bottom:40px}
 /* units */
 .unit{margin-bottom:18px;background:var(--soft);border-radius:24px;padding:16px 14px 16px}
 .uh{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding:0 4px}
-.un{width:40px;height:40px;border-radius:13px;background:var(--pri);color:#fff;font-weight:900;display:grid;place-items:center;flex:none}
+.un{width:40px;height:40px;border-radius:13px;background:var(--pri);color:var(--on,#fff);font-weight:900;display:grid;place-items:center;flex:none}
 .uh div{flex:1}
 .uh h2{margin:0;font-size:19px;line-height:1.25}.uh p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .cnt{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
 .ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .les{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 6px 12px;border-radius:18px;background:var(--card);text-align:center;min-height:128px;box-shadow:0 3px 0 var(--line)}
 .li{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 25px/1 "Noto Sans SC",sans-serif;background:var(--soft);color:var(--mut)}
-.les.open .li{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--pri2)}
+.les.open .li{background:var(--pri);color:var(--on,#fff);box-shadow:0 4px 0 var(--pri2)}
 .les.done .li{background:var(--acc);color:var(--accInk);box-shadow:0 4px 0 var(--acc2)}
 .les.cur .li{outline:3px solid var(--pri);outline-offset:3px}
 .bdg{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--card);color:var(--ok);display:grid;place-items:center;border:2px solid var(--card)}
@@ -108,7 +108,7 @@ main{padding-top:22px;padding-bottom:40px}
 .card{border-radius:24px;padding:22px 18px;text-align:center;background:var(--soft)}
 .big-zh{font-size:clamp(32px,10vw,50px);line-height:1.6;font-weight:700;margin:6px 0}
 .ko{font-size:18px;margin:4px 0 0;color:var(--mut)}
-.play{width:64px;height:64px;border-radius:20px;background:var(--pri);color:#fff;display:inline-grid;place-items:center;box-shadow:0 4px 0 var(--pri2)}
+.play{width:64px;height:64px;border-radius:20px;background:var(--pri);color:var(--on,#fff);display:inline-grid;place-items:center;box-shadow:0 4px 0 var(--pri2)}
 .play svg{width:32px;height:32px}
 .card .play{margin-bottom:10px}
 .play:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri2)}
@@ -129,7 +129,7 @@ main{padding-top:22px;padding-bottom:40px}
 .tile.gone{visibility:hidden}
 .micb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:16px;border-radius:18px;border:2px solid var(--pri);color:var(--pri);font-weight:900;font-size:18px;min-height:60px}
 .micb svg{width:28px;height:28px}
-.micb.on{background:var(--pri);color:#fff;animation:pulse 1.2s infinite}
+.micb.on{background:var(--pri);color:var(--on,#fff);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.micb.on,.pan{animation:none}*{transition:none!important}}
 .heard{text-align:center;min-height:1.6em;font-size:17px;margin:12px 0 0}
@@ -142,18 +142,42 @@ main{padding-top:22px;padding-bottom:40px}
 .fb .zh{font-size:24px;font-weight:700;line-height:1.7}
 .fb p{margin:2px 0}
 .btns{display:flex;gap:10px}
-.go{flex:1;border-radius:18px;padding:14px;font-weight:900;font-size:18px;background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--pri2);min-height:56px}
+.go{flex:1;border-radius:18px;padding:14px;font-weight:900;font-size:18px;background:var(--pri);color:var(--on,#fff);box-shadow:0 4px 0 var(--pri2);min-height:56px}
 .go:disabled{background:var(--soft);color:var(--mut);box-shadow:none;cursor:default}
 .ft.ok .go{background:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 70%,#000)}
 .ft.bad .go{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 70%,#000)}
 .ghost{border-radius:18px;padding:14px 16px;font-weight:700;border:2px solid var(--line);min-height:56px}
 .res{text-align:center;padding-top:36px}
-.medal{width:150px;height:150px;margin:0 auto;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;box-shadow:0 8px 0 var(--pri2),0 0 0 10px var(--soft)}
+.medal{width:150px;height:150px;margin:0 auto;border-radius:50%;background:var(--pri);color:var(--on,#fff);display:grid;place-items:center;box-shadow:0 8px 0 var(--pri2),0 0 0 10px var(--soft)}
 .medal .zh{font-size:38px;font-weight:700;line-height:1}
 .res h1{font-size:34px;margin:30px 0 4px}
 .rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 18px}
 .rg div{background:var(--soft);border-radius:18px;padding:12px 6px}
 .rg b{display:block;font-size:26px;font-weight:900}.rg span{font-size:13px;color:var(--mut)}
+/* 토끼 테마 */
+:root[data-skin=bunny] .band{background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 3px,transparent 4px),radial-gradient(circle,rgba(255,143,179,.35) 0 2px,transparent 3px);background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
+:root[data-skin=bunny] .wm{display:none}
+.bun{display:none}
+:root[data-skin=bunny] .bun{display:block;position:absolute;right:14px;bottom:44px;width:92px;height:auto;z-index:0;pointer-events:none;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+:root[data-skin=bunny] .next{position:relative}
+:root[data-skin=bunny] .big{position:relative;z-index:1}
+:root[data-skin=bunny] .pre{padding-right:84px}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+:root[data-skin=bunny] h1,:root[data-skin=bunny] h2,:root[data-skin=bunny] .kind,:root[data-skin=bunny] .big,:root[data-skin=bunny] .go,:root[data-skin=bunny] .logo,:root[data-skin=bunny] .rg b,:root[data-skin=bunny] .prompt,:root[data-skin=bunny] .rev b,:root[data-skin=bunny] .un{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:.2px}
+:root[data-skin=bunny] .les .li{margin-top:12px}
+:root[data-skin=bunny] .les .li::before,:root[data-skin=bunny] .les .li::after{content:"";position:absolute;top:-15px;width:13px;height:24px;border-radius:9px 9px 6px 6px;background:inherit;z-index:-1}
+:root[data-skin=bunny] .les .li::before{left:10px;transform:rotate(-12deg)}
+:root[data-skin=bunny] .les .li::after{right:10px;transform:rotate(12deg)}
+:root[data-skin=bunny] .les .li{isolation:isolate}
+:root[data-skin=bunny] .medal{position:relative;border-radius:50%}
+:root[data-skin=bunny] .medal::before,:root[data-skin=bunny] .medal::after{content:"";position:absolute;top:-50px;width:40px;height:78px;border-radius:24px 24px 14px 14px;background:var(--pri);box-shadow:inset 0 0 0 11px var(--pri),inset 0 -40px 0 11px #fff5;z-index:-1}
+:root[data-skin=bunny] .medal::before{left:26px;transform:rotate(-10deg)}
+:root[data-skin=bunny] .medal::after{right:26px;transform:rotate(10deg)}
+:root[data-skin=bunny] .res{padding-top:70px}
+:root[data-skin=bunny] .medal{isolation:isolate}
+:root[data-skin=bunny] .kind::before{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 40%,var(--ink) 0 2px,transparent 2.5px),radial-gradient(circle at 65% 40%,var(--ink) 0 2px,transparent 2.5px),var(--pri)}
+:root[data-skin=bunny] .card,:root[data-skin=bunny] .unit{border:2px dashed var(--line)}
+@media (prefers-reduced-motion:reduce){:root[data-skin=bunny] .bun{animation:none}}
 </style>
 </head>
 <body>
@@ -211,6 +235,8 @@ U.forEach((u,ui)=>u[2].forEach((l,li)=>{
  L.push({id,ui,li,title:l[0],ss});
 }));
 
+// 직접 그린 토끼 (토끼 테마에서만 보임): 귀에 빨간 매듭 장식
+const BUN=`<svg class="bun" viewBox="0 0 120 130" aria-hidden="true" style="stroke-width:3.5"><g stroke="#4a2c1a" stroke-linejoin="round" stroke-linecap="round"><path d="M40 70C28 44 26 12 38 8c12-4 20 26 20 58z" fill="#fff"/><path d="M80 66c2-32 12-58 24-54 11 4 4 38-12 60z" fill="#fff"/><path d="M42 58c-6-18-7-36-1-38s11 18 10 38z" fill="#ffc2d4" stroke="none"/><path d="M84 58c3-18 9-34 15-32 6 3-1 22-8 36z" fill="#ffc2d4" stroke="none"/><ellipse cx="60" cy="92" rx="46" ry="36" fill="#fff"/></g><circle cx="44" cy="88" r="4.5" fill="#4a2c1a"/><circle cx="76" cy="88" r="4.5" fill="#4a2c1a"/><circle cx="45.5" cy="86.5" r="1.4" fill="#fff"/><circle cx="77.5" cy="86.5" r="1.4" fill="#fff"/><ellipse cx="34" cy="100" rx="8" ry="4.5" fill="#ffb3c8"/><ellipse cx="86" cy="100" rx="8" ry="4.5" fill="#ffb3c8"/><path d="M54 97q3 4 6 0q3 4 6 0" fill="none" stroke="#4a2c1a" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(92 22) rotate(20)"><path d="M0-7 7 0 0 7-7 0z" fill="#d7263d"/><path d="M-2 6-4 16M2 6 4 16" stroke="#d7263d" stroke-width="2.5" stroke-linecap="round"/></g></svg>`;
 const LCH=['好','谢','早','名','国','家','一','点','日','吃','喝','辣','钱','衣','付','哪','左','车','书','喜','约','天','心','懂'];
 const SID=Object.fromEntries(SEN.map(s=>[s.id,s]));
 // 저장
@@ -293,8 +319,8 @@ function home(){
  app.innerHTML=`<header class="band"><span class="wm zh" aria-hidden="true">${th.hz}</span><div class="wrap">
  <div class="top"><span class="logo"><i>说</i>중국어 회화</span>
  <div class="tr"><div class="stats"><span aria-label="연속 학습일">${ico.fire}${curStreak()}</span><span aria-label="총 경험치">${ico.bolt}${S.xp}</span></div><button class="tb" data-theme-open aria-label="테마 바꾸기">${ico.pal}</button></div></div>
- ${cu?`<div class="next"><p class="lbl">하던 ${cu.rev?'복습':'레슨'} · ${cu.n} / ${cu.m} 진행</p><h1>${cu.rev?'복습하기':U[cu.l.ui][0]+': '+cu.l.title}</h1><div class="bar" style="margin-bottom:18px"><i style="width:${cu.n/cu.m*100}%"></i></div><button class="big" data-resume>나간 곳부터 이어하기</button></div>`
- :nx?`<div class="next"><p class="lbl">다음 레슨 · ${nx.ui+1}단원 ${nx.li+1}과</p><h1>${U[nx.ui][0]}: ${nx.title}</h1><p class="pre">${rb(nx.ss[0],true)}</p><button class="big" data-go="${nx.id}">${ndone?'이어서 학습하기':'첫 레슨 시작하기'}</button></div>`
+ ${cu?`<div class="next">${BUN}<p class="lbl">하던 ${cu.rev?'복습':'레슨'} · ${cu.n} / ${cu.m} 진행</p><h1>${cu.rev?'복습하기':U[cu.l.ui][0]+': '+cu.l.title}</h1><div class="bar" style="margin-bottom:18px"><i style="width:${cu.n/cu.m*100}%"></i></div><button class="big" data-resume>나간 곳부터 이어하기</button></div>`
+ :nx?`<div class="next">${BUN}<p class="lbl">다음 레슨 · ${nx.ui+1}단원 ${nx.li+1}과</p><h1>${U[nx.ui][0]}: ${nx.title}</h1><p class="pre">${rb(nx.ss[0],true)}</p><button class="big" data-go="${nx.id}">${ndone?'이어서 학습하기':'첫 레슨 시작하기'}</button></div>`
  :`<div class="next"><h1>모든 레슨을 마쳤어요!</h1><p class="lbl">복습으로 문장을 입에 붙여 보세요.</p></div>`}
  <div class="goal"><div class="bar"><i style="width:${Math.min(100,today/30*100)}%"></i></div><span>오늘 ${today} / 30 XP</span></div>
  </div></header>
@@ -475,21 +501,24 @@ const THEMES=[
  {id:'blue',name:'청화',hz:'青',pri:['#1d4fb8','#4a7ce6'],pri2:['#143a8a','#2f5bb5'],acc:['#f2b134','#f2b134'],acc2:['#c98c16','#b07a12'],accInk:['#3b2a00','#3b2a00'],bg:['#ffffff','#0f1320'],card:['#ffffff','#161c2d'],soft:['#eef3fc','#1c2438'],line:['#d9e3f5','#2b3652'],ink:['#121a2c','#e7edf9'],mut:['#56627a','#a1adc6']},
  {id:'orange',name:'귤',hz:'橘',hl:['#ffe08a','#ffe08a'],pri:['#e8641a','#f5823a'],pri2:['#b84c0e','#b9601f'],acc:['#1e6f86','#5bc0d8'],acc2:['#124b5c','#3a8fa3'],accInk:['#ffffff','#0b2a33'],bg:['#ffffff','#1a120c'],card:['#ffffff','#241a12'],soft:['#fff3ea','#2f2117'],line:['#f7dfcd','#45311f'],ink:['#24170e','#f9ece2'],mut:['#7a6352','#c4ab97']}
 ];
+THEMES.push({id:'bunny',name:'토끼',hz:'兔',band:['#ffe49a','#3a2b25'],bandInk:['#4a2c1a','#ffe9b8'],on:['#4a2c1a','#3a1a26'],bigBg:['#ff9cbd','#ff9cbd'],bigInk:['#4a2c1a','#3a1a26'],bigSh:['#e0789c','#c25f84'],hl:['#ff8fb3','#ff9cbd'],pri:['#ff8fb3','#ff9cbd'],pri2:['#e0678f','#c25f84'],acc:['#ffd25e','#ffd25e'],acc2:['#e0ad2e','#c4921f'],accInk:['#4a2c1a','#4a2c1a'],bg:['#fffaf0','#1c1512'],card:['#ffffff','#261d19'],soft:['#fff1d6','#30251f'],line:['#f5e2bd','#45362e'],ink:['#3d2a1f','#fbeee0'],mut:['#8a6f5c','#c9b09c']});
 const MODES=[['auto','자동'],['light','밝게'],['dark','어둡게']];
 const theme=()=>THEMES.find(t=>t.id===S.skin)||THEMES[0];
 function applyTheme(){
  const t=theme(),r=document.documentElement;
  for(const k of ['pri','pri2','acc','acc2','accInk','bg','card','soft','line','ink','mut'])r.style.setProperty('--'+k,`light-dark(${t[k][0]},${t[k][1]})`);
- const hl=t.hl||t.acc;r.style.setProperty('--hl',`light-dark(${hl[0]},${hl[1]})`);
+ const D={hl:t.acc,band:t.pri,bandInk:['#ffffff','#ffffff'],on:['#ffffff','#ffffff'],bigBg:['#ffffff','#ffffff'],bigInk:t.pri,bigSh:t.pri2};
+ for(const k in D){const v=t[k]||D[k];r.style.setProperty('--'+k,`light-dark(${v[0]},${v[1]})`)}
+ r.dataset.skin=t.id;
  if(S.mode==='auto')delete r.dataset.mode;else r.dataset.mode=S.mode;
  const dark=S.mode==='dark'||(S.mode!=='light'&&(r.dataset.theme==='dark'||(r.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)));
- const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.pri[dark?1:0];
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=(t.band||t.pri)[dark?1:0];
  const w=document.querySelector('.wm');if(w)w.textContent=t.hz;
 }
 const sheet=document.createElement('div');sheet.className='sheet';sheet.hidden=true;document.body.appendChild(sheet);
 function drawSheet(){
  sheet.innerHTML=`<div class="pan" role="dialog" aria-modal="true" aria-label="테마 바꾸기"><div class="grab"></div><div class="ph"><h2>테마</h2><button class="x" data-close aria-label="닫기">${ico.x}</button></div>
- <h3>색 테마</h3><div class="tgrid">${THEMES.map(t=>`<button class="tc${t.id===theme().id?' on':''}" data-skin="${t.id}" aria-pressed="${t.id===theme().id}"><span class="pv zh" style="background:${t.pri[0]}">${t.hz}<i style="background:${t.acc[0]}"></i></span><b>${t.name}</b></button>`).join('')}</div>
+ <h3>색 테마</h3><div class="tgrid">${THEMES.map(t=>`<button class="tc${t.id===theme().id?' on':''}" data-skin="${t.id}" aria-pressed="${t.id===theme().id}"><span class="pv zh" style="background:${(t.band||t.pri)[0]};color:${(t.bandInk||['#fff'])[0]}">${t.hz}<i style="background:${t.acc[0]}"></i></span><b>${t.name}</b></button>`).join('')}</div>
  <h3>화면 밝기</h3><div class="seg">${MODES.map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>`;
 }
 function openSheet(){drawSheet();sheet.hidden=false}
