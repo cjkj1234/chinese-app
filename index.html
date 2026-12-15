@@ -309,6 +309,7 @@ const app=document.getElementById('app');
 let view='home',Q=[],qi=0,cur=null,stats={ok:0,bad:0},lesson=null,isRev=false,heard='',partial='',listening=false,resetArm=false;
 
 function home(){
+ if(window.__pendingReload){const g=window.__pendingReload;window.__pendingReload=null;g();return}
  view='home';resetArm=false;
  const nx=L.find(l=>!S.done[l.id]);
  const ndone=Object.keys(S.done).length;
@@ -565,7 +566,19 @@ const inClaude=!!(cl&&cl.use)||/claude|anthropic/i.test(location.hostname);
 if(!inClaude){
  attachDict(nativeDict());
  try{const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m)}catch(e){}
- if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker' in navigator&&window.isSecureContext){
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+   // 앱을 다시 볼 때마다 새 버전 확인
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})});
+  }).catch(()=>{});
+  // 새 버전이 설치되면 홈 화면일 때 한 번 새로고침 (레슨 중이면 다음에 홈으로 갈 때)
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   if(!had||reloaded)return;
+   const go=()=>{if(!reloaded){reloaded=true;location.reload()}};
+   if(view==='home')go();else window.__pendingReload=go;
+  });
+ }
 }
 if(cl&&cl.use){
  cl.use('tts').then(t=>{ctts=t||null;capNote()}).catch(()=>{});
