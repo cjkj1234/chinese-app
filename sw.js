@@ -1,5 +1,5 @@
 // 앱 파일을 저장해 두고 인터넷 없이도 열리게 한다. 앱을 고치면 VERSION을 올린다.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'zh-kaiwa-' + VERSION;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 

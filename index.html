@@ -173,6 +173,7 @@ U.forEach((u,ui)=>u[2].forEach((l,li)=>{
  L.push({id,ui,li,title:l[0],ss});
 }));
 
+const SID=Object.fromEntries(SEN.map(s=>[s.id,s]));
 // 저장
 const K='zh-kaiwa-v1';
 const S={done:{},xp:0,last:'',streak:0,day:'',dayXp:0,miss:{},py:true,slow:false,upd:0};
@@ -184,12 +185,22 @@ function sync(){
  saving=true;
  Promise.resolve().then(()=>dbRef.set({json:JSON.stringify(S),upd:S.upd})).catch(()=>{}).finally(()=>{saving=false;if(pend){pend=false;sync()}});
 }
-function save(){S.upd=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}sync()}
+function saveLocal(){S.upd=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function save(){saveLocal();sync()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sync()});
 
 const pad=n=>String(n).padStart(2,'0');
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const td=()=>ds(new Date());
 const yd=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+function validCur(){
+ const c=S.cur;
+ if(!c||!Array.isArray(c.q)||!c.q.length||!(c.qi<c.q.length))return null;
+ if(!c.q.every(x=>Array.isArray(x)&&SID[x[1]]))return null;
+ const l=c.rev?null:L.find(x=>x.id===c.lid);
+ if(!c.rev&&!l)return null;
+ return {l,rev:!!c.rev,n:c.qi,m:c.q.length};
+}
 const curStreak=()=>(S.last===td()||S.last===yd())?S.streak:0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -237,18 +248,20 @@ function home(){
  const ndone=Object.keys(S.done).length;
  const today=S.day===td()?S.dayXp:0;
  const nm=Object.keys(S.miss).length;
+ const cu=validCur();
  app.innerHTML=`<header class="band"><div class="wrap">
  <div class="top"><span class="logo"><i>说</i>중국어 회화</span>
  <div class="stats"><span aria-label="연속 학습일">${ico.fire}${curStreak()}일</span><span aria-label="총 경험치">${ico.bolt}${S.xp} XP</span></div></div>
- ${nx?`<div class="next"><p class="lbl">다음 레슨 · ${nx.ui+1}단원 ${nx.li+1}과</p><h1>${U[nx.ui][0]}: ${nx.title}</h1><p class="pre">${rb(nx.ss[0],true)}</p><button class="big" data-go="${nx.id}">${ndone?'이어서 학습하기':'첫 레슨 시작하기'}</button></div>`
+ ${cu?`<div class="next"><p class="lbl">하던 ${cu.rev?'복습':'레슨'} · ${cu.n} / ${cu.m} 진행</p><h1>${cu.rev?'복습하기':U[cu.l.ui][0]+': '+cu.l.title}</h1><div class="bar" style="margin-bottom:18px"><i style="width:${cu.n/cu.m*100}%"></i></div><button class="big" data-resume>나간 곳부터 이어하기</button></div>`
+ :nx?`<div class="next"><p class="lbl">다음 레슨 · ${nx.ui+1}단원 ${nx.li+1}과</p><h1>${U[nx.ui][0]}: ${nx.title}</h1><p class="pre">${rb(nx.ss[0],true)}</p><button class="big" data-go="${nx.id}">${ndone?'이어서 학습하기':'첫 레슨 시작하기'}</button></div>`
  :`<div class="next"><h1>모든 레슨을 마쳤어요!</h1><p class="lbl">복습으로 문장을 입에 붙여 보세요.</p></div>`}
  <div class="goal"><div class="bar"><i style="width:${Math.min(100,today/30*100)}%"></i></div><span>오늘 ${today} / 30 XP</span></div>
  </div></header>
  <main class="wrap">
- ${ndone?`<button class="rev" data-rev>${ico.loop}<span><b>복습하기</b><small>${nm?'틀렸던 문장 '+nm+'개부터 다시 연습해요':'배운 문장을 섞어서 연습해요'}</small></span></button>`:''}
+ ${ndone?`<button class="rev" data-rev>${ico.loop}<span><b>복습하기</b><small>${cu&&cu.rev?'하던 복습 이어서 하기 ('+cu.n+'/'+cu.m+')':nm?'틀렸던 문장 '+nm+'개부터 다시 연습해요':'배운 문장을 섞어서 연습해요'}</small></span></button>`:''}
  ${U.map((u,ui)=>`<section class="unit"><div class="uh"><span class="un">${ui+1}</span><div><h2>${u[0]}</h2><p>${u[1]}</p></div></div><div class="ls">${L.filter(l=>l.ui===ui).map(l=>{
   const i=L.indexOf(l),d=S.done[l.id],open=d||i===0||S.done[L[i-1].id];
-  return `<button class="les ${d?'done':open?'open':'lock'}" ${open?`data-go="${l.id}"`:'disabled'}><span class="li">${d?ico.check:open?l.li+1:ico.lock}</span><span class="lt">${l.title}</span><span class="lsub">${d?'★'.repeat(d)+'☆'.repeat(3-d):open?'시작 가능':'잠김'}</span></button>`}).join('')}</div></section>`).join('')}
+  return `<button class="les ${d?'done':open?'open':'lock'}" ${open?`data-go="${l.id}"`:'disabled'}><span class="li">${d?ico.check:open?l.li+1:ico.lock}</span><span class="lt">${l.title}</span><span class="lsub">${cu&&!cu.rev&&cu.l===l?'진행 중 '+cu.n+'/'+cu.m:d?'★'.repeat(d)+'☆'.repeat(3-d):open?'시작 가능':'잠김'}</span></button>`}).join('')}</div></section>`).join('')}
  <section class="set"><h2>설정</h2>
  <label class="sw"><input type="checkbox" id="py" ${S.py?'checked':''}><span>병음(발음 표기) 보이기</span></label>
  <label class="sw"><input type="checkbox" id="slow" ${S.slow?'checked':''}><span>조금 천천히 들려주기</span></label>
@@ -265,8 +278,14 @@ function build(ss,rev){
  for(let i=0;i<ss.length;i+=2){const g=ss.slice(i,i+2);g.forEach(s=>out.push({t:'new',s}));out.push(...shuffle(g.flatMap(ex)))}
  return out;
 }
-function startLesson(l){lesson=l;isRev=false;Q=build(l.ss,false);qi=0;stats={ok:0,bad:0};step()}
+function resume(){
+ const c=validCur();if(!c)return home();
+ lesson=c.l;isRev=c.rev;Q=S.cur.q.map(([t,id,r])=>r?{t,s:SID[id],retry:1}:{t,s:SID[id]});
+ qi=S.cur.qi;stats={ok:S.cur.ok||0,bad:S.cur.bad||0};step();
+}
+function startLesson(l){const c=validCur();if(c&&!c.rev&&c.l===l)return resume();lesson=l;isRev=false;Q=build(l.ss,false);qi=0;stats={ok:0,bad:0};step()}
 function startReview(){
+ const c=validCur();if(c&&c.rev)return resume();
  const pool=SEN.filter(s=>S.done[s.lid]);
  const m=shuffle(pool.filter(s=>S.miss[s.id])).slice(0,6);
  const r=shuffle(pool.filter(s=>!S.miss[s.id])).slice(0,6-m.length);
@@ -290,6 +309,7 @@ function step(){
  view='lesson';
  if(qi>=Q.length)return finish();
  cur=Q[qi];cur.done=false;cur.ans=null;heard='';partial='';
+ S.cur={lid:lesson?lesson.id:null,rev:isRev,q:Q.map(x=>[x.t,x.s.id,x.retry?1:0]),qi,ok:stats.ok,bad:stats.bad};saveLocal();
  const s=cur.s;let body='',btns='';
  if(cur.t==='new'){
   body=`<p class="kind">새 문장</p><div class="card"><button class="play" data-say aria-label="듣기">${ico.spk}</button><div class="big-zh">${rb(s)}</div><p class="ko">${s.ko}</p><button class="slowb" data-slow>천천히 듣기</button></div><p class="hint">소리를 듣고 소리 내어 따라 읽어 보세요.</p>`;
@@ -326,6 +346,7 @@ function grade(ok,extra){
  const ft=document.getElementById('ft');ft.className='ft '+(ok?'ok':'bad');
  document.getElementById('fb').innerHTML=(ok?'<b>정답이에요!</b>':'<b>아쉬워요. 정답은</b>')+`<div>${rb(s)}</div><p>${s.ko}</p>`+(extra||'');
  document.getElementById('btns').innerHTML=`<button class="go" data-next>계속</button>`;
+ if(S.cur){S.cur.q=Q.map(x=>[x.t,x.s.id,x.retry?1:0]);S.cur.qi=qi+1;S.cur.ok=stats.ok;S.cur.bad=stats.bad;saveLocal()}
  say(s.zh);
 }
 function check(){
@@ -360,6 +381,7 @@ function finish(){
  view='result';
  const tot=stats.ok+stats.bad,acc=tot?Math.round(stats.ok/tot*100):100;
  const gain=(isRev?5:10)+Math.round(acc/10),stars=acc>=90?3:acc>=70?2:1;
+ delete S.cur;
  if(lesson)S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);
  const t=td();
  if(S.day!==t){S.day=t;S.dayXp=0}
@@ -378,7 +400,8 @@ app.addEventListener('click',e=>{
  const d=b.dataset;
  if(d.go!==undefined){const l=L.find(x=>x.id===d.go);if(l)startLesson(l)}
  else if(d.rev!==undefined)startReview();
- else if(d.home!==undefined){if(listening&&dict)Promise.resolve(dict.stop()).catch(()=>{});home()}
+ else if(d.resume!==undefined)resume();
+ else if(d.home!==undefined){if(listening&&dict)Promise.resolve(dict.stop()).catch(()=>{});sync();home()}
  else if(d.say!==undefined)say(cur.s.zh);
  else if(d.slow!==undefined)say(cur.s.zh,true);
  else if(d.opt!==undefined&&!cur.done){cur.ans=+d.opt;document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b));document.getElementById('chk').disabled=false}
@@ -391,7 +414,7 @@ app.addEventListener('click',e=>{
  else if(d.mic!==undefined)toggleMic();
  else if(b.id==='reset'){
   if(!resetArm){resetArm=true;b.textContent='정말 초기화할까요? 한 번 더 누르면 모든 진도가 지워져요';return}
-  Object.assign(S,{done:{},xp:0,last:'',streak:0,day:'',dayXp:0,miss:{}});save();home();
+  Object.assign(S,{done:{},xp:0,last:'',streak:0,day:'',dayXp:0,miss:{}});delete S.cur;save();home();
  }
 });
 app.addEventListener('change',e=>{
@@ -443,7 +466,7 @@ if(cl&&cl.use){
   dbRef=ref;
   if(snap.exists){
    const r=snap.data();
-   if((r.upd||0)>(S.upd||0)){try{Object.assign(S,JSON.parse(r.json));localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(view==='home')home()}
+   if((r.upd||0)>(S.upd||0)){try{const R=JSON.parse(r.json);if(!R.cur)delete S.cur;Object.assign(S,R);localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(view==='home')home()}
    else if((S.upd||0)>(r.upd||0))sync();
   }else if(S.upd&&!(snap.metadata&&snap.metadata.fromCache))sync();
  }).catch(()=>{});
